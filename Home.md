@@ -125,73 +125,73 @@ Welcome to the mdarray-sol wiki!
 ![Mouse over bars](https://github.com/rbotafogo/mdarray-sol/blob/master/images/BarChart-Mouse%20over.JPG)
 
 
-  #--------------------------------------------------------------------------------------
-  # updates the bars with new data
-  #--------------------------------------------------------------------------------------
-
-  def update_bars
-
-    # correct the x scale to the new dataset
-    @x_scale.domain([*0..@dataset.length])
+      #--------------------------------------------------------------------------------------
+      # updates the bars with new data
+      #--------------------------------------------------------------------------------------
     
-    # correct the y scale to the new dataset
-    y_min, y_max = @dataset.minmax_by { |d| d[:value] }
-    @y_scale.update([0, y_max[:value]], [0, @height])
-
-    # Set local variable to their equivalent instance variable so that they are
-    # available inside blocks.  I don´t know if there is a better way of doing
-    # this.  Tried googling for a better solution but without success!
-    x_scale, y_scale, height = @x_scale, @y_scale, @height
+      def update_bars
     
-    svg.selectAll("rect")
-      .data(@dataset) { |d| d[:key] }
-      .transition(nil)
-      .delay { |d, i| i * 100 }
-      .duration(100)
-      .attr("x"=> ->(d, i, z) { x_scale[i] })
-      .attr("y"=> ->(d, i, z) {height - y_scale[d[:value]] })
-      .attr("width", x_scale.scale.rangeBand(nil))
-      .attr("height"=> ->(d, i, z) {y_scale[d[:value]]})
-      .attr("fill") { |d, i| "rgb(0, 0, #{(d[:value] * 10).to_i})" }
+        # correct the x scale to the new dataset
+        @x_scale.domain([*0..@dataset.length])
+        
+        # correct the y scale to the new dataset
+        y_min, y_max = @dataset.minmax_by { |d| d[:value] }
+        @y_scale.update([0, y_max[:value]], [0, @height])
     
-  end
-
-  #--------------------------------------------------------------------------------------
-  # updates the labels
-  #--------------------------------------------------------------------------------------
-
-  def update_labels
-
-    x_scale, y_scale, height = @x_scale, @y_scale, @height
-
-    svg.selectAll("text")
-      .data(@dataset) { |d| d[:key] }
-      .transition(nil)
-      .delay { |d, i| i * 100 }
-      .duration(500)
-      .text { |d, i| d[:value] }
-      .attr({"x"=> ->(d, i, z) {x_scale[i] + x_scale.scale.rangeBand(nil) / 2},
-             "y"=> ->(d, i, z) {height - y_scale[d[:value]] + 14 }})
-      .attr(style)
-
-  end
-  
-  #--------------------------------------------------------------------------------------
-  # This method is called when the dataset is updated.  This will trigger the update of
-  # points, labels and axes
-  #
-  # @param dataset [Array] a new dataset with the same number of elements as the previous
-  # dataset
-  #--------------------------------------------------------------------------------------
-
-  def update(dataset)
-
-    @dataset = dataset
+        # Set local variable to their equivalent instance variable so that they are
+        # available inside blocks.  I don´t know if there is a better way of doing
+        # this.  Tried googling for a better solution but without success!
+        x_scale, y_scale, height = @x_scale, @y_scale, @height
+        
+        svg.selectAll("rect")
+          .data(@dataset) { |d| d[:key] }
+          .transition(nil)
+          .delay { |d, i| i * 100 }
+          .duration(100)
+          .attr("x"=> ->(d, i, z) { x_scale[i] })
+          .attr("y"=> ->(d, i, z) {height - y_scale[d[:value]] })
+          .attr("width", x_scale.scale.rangeBand(nil))
+          .attr("height"=> ->(d, i, z) {y_scale[d[:value]]})
+          .attr("fill") { |d, i| "rgb(0, 0, #{(d[:value] * 10).to_i})" }
+        
+      end
     
-    update_bars
-    update_labels
+      #--------------------------------------------------------------------------------------
+      # updates the labels
+      #--------------------------------------------------------------------------------------
     
-  end
+      def update_labels
+    
+        x_scale, y_scale, height = @x_scale, @y_scale, @height
+    
+        svg.selectAll("text")
+          .data(@dataset) { |d| d[:key] }
+          .transition(nil)
+          .delay { |d, i| i * 100 }
+          .duration(500)
+          .text { |d, i| d[:value] }
+          .attr({"x"=> ->(d, i, z) {x_scale[i] + x_scale.scale.rangeBand(nil) / 2},
+                 "y"=> ->(d, i, z) {height - y_scale[d[:value]] + 14 }})
+          .attr(style)
+    
+      end
+      
+      #--------------------------------------------------------------------------------------
+      # This method is called when the dataset is updated.  This will trigger the update of
+      # points, labels and axes
+      #
+      # @param dataset [Array] a new dataset with the same number of elements as the previous
+      # dataset
+      #--------------------------------------------------------------------------------------
+
+      def update(dataset)
+    
+        @dataset = dataset
+        
+        update_bars
+        update_labels
+        
+      end
 
   
       #--------------------------------------------------------------------------------------
