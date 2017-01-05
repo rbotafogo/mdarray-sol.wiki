@@ -193,65 +193,64 @@ Welcome to the mdarray-sol wiki!
     
   end
 
-  #--------------------------------------------------------------------------------------
-  # Adds a single bar to the chart. The @dataset was already updated
-  #--------------------------------------------------------------------------------------
-
-  def add_bar
-
-    # add the new bar. No need to add attributes as the whole plot will be updated next
-    @svg.selectAll("rect")
-      .data(@dataset) { |d| d[:key] }
-      .enter(nil)
-      .append("rect")
-      .on("mouseover") { $d3.select(@this).attr("fill", "orange") }
-      .on("mouseout") { |d| $d3.select(@this)
-                          .transition(nil)
-                          .duration(500)
-                          .attr("fill", "rgb(0, 0, #{(d[:value] * 10).to_i})" )} 
-    
-    update_bars
-
-    # add the new label.  Need only to add the text value as all attributes will be set
-    # by update_labels
-    @svg.selectAll("text")
-      .data(@dataset) { |d| d[:key] }
-      .enter(nil)
-      .append("text")
-      .text { |d, i| d[:value] }
-
-    update_labels
-    
-  end
   
-  #--------------------------------------------------------------------------------------
-  # Removes a bar from the plot
-  #--------------------------------------------------------------------------------------
-
-  def remove_bar
-
-    @dataset.shift
-
-    @svg.selectAll("rect")
-      .data(@dataset) { |d| d[:key] }
-      .exit(nil)
-      .transition(nil)
-      .duration(500)
-      .remove(nil)
-
-    @svg.selectAll("text")
-      .data(@dataset) { |d| d[:key] }
-      .exit(nil)
-      .remove(nil)
-
-    update_bars
-    update_labels
-
-  end
-
-end
+      #--------------------------------------------------------------------------------------
+      # Removes a bar from the plot
+      #--------------------------------------------------------------------------------------
+    
+      def remove_bar
+    
+        @dataset.shift
+    
+        @svg.selectAll("rect")
+          .data(@dataset) { |d| d[:key] }
+          .exit(nil)
+          .transition(nil)
+          .duration(500)
+          .remove(nil)
+    
+        @svg.selectAll("text")
+          .data(@dataset) { |d| d[:key] }
+          .exit(nil)
+          .remove(nil)
+    
+        update_bars
+        update_labels
+    
+      end
 
 ![Bar chart after removal of 10 bars](https://github.com/rbotafogo/mdarray-sol/blob/master/images/BarChart-10.JPG)
+
+      #--------------------------------------------------------------------------------------
+      # Adds a single bar to the chart. The @dataset was already updated
+      #--------------------------------------------------------------------------------------
+
+      def add_bar
+    
+        # add the new bar. No need to add attributes as the whole plot will be updated next
+        @svg.selectAll("rect")
+          .data(@dataset) { |d| d[:key] }
+          .enter(nil)
+          .append("rect")
+          .on("mouseover") { $d3.select(@this).attr("fill", "orange") }
+          .on("mouseout") { |d| $d3.select(@this)
+                              .transition(nil)
+                              .duration(500)
+                              .attr("fill", "rgb(0, 0, #{(d[:value] * 10).to_i})" )} 
+        
+        update_bars
+    
+        # add the new label.  Need only to add the text value as all attributes will be set
+        # by update_labels
+        @svg.selectAll("text")
+          .data(@dataset) { |d| d[:key] }
+          .enter(nil)
+          .append("text")
+          .text { |d, i| d[:value] }
+    
+        update_labels
+        
+      end
 
 ![Bar chart after adding 10 bars](https://github.com/rbotafogo/mdarray-sol/blob/master/images/BarChart%2B10.JPG)
 
