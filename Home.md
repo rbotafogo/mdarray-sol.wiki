@@ -1,4 +1,4 @@
 Welcome to the mdarray-sol wiki!
 
 
-![Initial Bar Chart](mdarray-sol/images/BarChart-Initial.JPG)
+![Initial Bar Chart](https://raw.githubusercontent.com/rbotafogo/mdarray-sol/master/images/BarChart-Initial.JPG)
